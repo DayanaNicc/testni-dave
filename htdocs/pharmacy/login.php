@@ -9,7 +9,7 @@ if (isset($_POST['login'])) {
   if ($u === '' || $p === '') {
     $error = 'Please enter your username and password.';
   } else {
-    $sql = "SELECT user_id, username, full_name, role, password FROM Users WHERE username='$u' LIMIT 1";
+    $sql = "SELECT user_id, username, full_name, role, password FROM users WHERE username='$u' LIMIT 1";
     $res = mysqli_query($conn, $sql);
     if ($res && mysqli_num_rows($res) > 0) {
       $row = mysqli_fetch_assoc($res);

@@ -16,7 +16,7 @@ if (isset($_POST['add'])) {
     $r = mysqli_real_escape_string($conn, $_POST['role']);
 
   // Check for duplicate username to avoid SQL exceptions
-  $check_sql = "SELECT user_id FROM Users WHERE username='$u' LIMIT 1";
+  $check_sql = "SELECT user_id FROM users WHERE username='$u' LIMIT 1";
   $check_res = mysqli_query($conn, $check_sql);
   if ($check_res && mysqli_num_rows($check_res) > 0) {
     $error = "Username '" . htmlspecialchars($u) . "' already exists.";
@@ -24,7 +24,7 @@ if (isset($_POST['add'])) {
     // Hash password (SHA-256) if provided. Empty password will be stored as empty hash.
     $pw = isset($_POST['password']) ? $_POST['password'] : '';
     $pw_hash = $pw === '' ? '' : hash('sha256', $pw);
-    $insert_sql = "INSERT INTO Users (username, full_name, role, password, date_created)
+    $insert_sql = "INSERT INTO users (username, full_name, role, password, date_created)
             VALUES ('$u','$f','$r','$pw_hash', NOW())";
     if (mysqli_query($conn, $insert_sql)) {
       $success = 'User added successfully.';
@@ -37,7 +37,7 @@ if (isset($_POST['add'])) {
 // DELETE
 if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
-    mysqli_query($conn,"DELETE FROM Users WHERE user_id=$id");
+    mysqli_query($conn,"DELETE FROM users WHERE user_id=$id");
 }
 
 // UPDATE (inline edit)
@@ -55,7 +55,7 @@ if (isset($_POST['update'])) {
     $set_pw_sql = ", password='$pw_hash'";
   }
 
-  $update_sql = "UPDATE Users SET username='$u', full_name='$f', role='$r' $set_pw_sql WHERE user_id=$id";
+  $update_sql = "UPDATE users SET username='$u', full_name='$f', role='$r' $set_pw_sql WHERE user_id=$id";
   if (mysqli_query($conn, $update_sql)) {
     header('Location: users.php');
     exit;
@@ -68,16 +68,16 @@ if (isset($_POST['update'])) {
 $keyword = '';
 if (isset($_GET['q'])) {
     $keyword = mysqli_real_escape_string($conn,$_GET['q']);
-    $sql = "SELECT * FROM Users
+    $sql = "SELECT * FROM users
             WHERE username LIKE '%$keyword%'
                OR full_name LIKE '%$keyword%'";
 } else {
-    $sql = "SELECT * FROM Users";
+    $sql = "SELECT * FROM users";
 }
 $result = mysqli_query($conn,$sql);
 
 // Get total users count
-$total_users = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as count FROM Users"))['count'];
+$total_users = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as count FROM users"))['count'];
 ?>
 <!DOCTYPE html>
 <html>

@@ -1,5 +1,5 @@
 -- Create Users table with password column and seed admin + stocker
-CREATE TABLE IF NOT EXISTS Users (
+CREATE TABLE IF NOT EXISTS users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS Users (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- Seed two users (passwords hashed with SHA2)
-INSERT INTO Users (username, password, full_name, role)
+INSERT INTO users (username, password, full_name, role)
 VALUES
   ('admin', SHA2('admin123',256), 'Administrator', 'Admin'),
   ('stocker', SHA2('stocker123',256), 'Inventory Stocker', 'Stocker')
