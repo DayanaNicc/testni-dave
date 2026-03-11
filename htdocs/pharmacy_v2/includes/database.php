@@ -19,3 +19,4 @@ if ($conn->connect_error) {
 if (! $conn->set_charset('utf8mb4')) {
     // charset set failed, but continue
 }
+
