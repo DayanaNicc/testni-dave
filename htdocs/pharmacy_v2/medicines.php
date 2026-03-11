@@ -98,7 +98,7 @@ if (!$result) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Medicines Management - MedCare Pharmacy</title>
+  <title>Medicines Management - Pharmacy Inventory</title>
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
   <link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
@@ -152,7 +152,7 @@ if (!$result) {
     <div class="container">
       <a class="navbar-brand d-flex align-items-center" href="index.php">
         <i class="fas fa-clinic-medical fa-lg me-2"></i>
-        <span class="fw-bold">MedCare Pharmacy</span>
+        <span class="fw-bold">Pharmacy Inventory</span>
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
               aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -425,7 +425,7 @@ if (!$result) {
     <footer class="footer bg-light mt-auto py-3">
       <div class="container">
         <div class="text-center">
-          <span class="text-muted">&copy; 2025 MedCare Pharmacy System. All rights reserved.</span>
+          <span class="text-muted">&copy; 2025 Pharmacy Inventory System. All rights reserved.</span>
           <div class="mt-2">
             <a href="#" class="text-decoration-none text-muted mx-2">Privacy Policy</a>
             <a href="#" class="text-decoration-none text-muted mx-2">Terms of Service</a>

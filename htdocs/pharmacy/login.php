@@ -42,7 +42,7 @@ if (isset($_POST['login'])) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login - MedCare Pharmacy</title>
+  <title>Login - Pharmacy Inventory</title>
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
   <style>
@@ -60,7 +60,7 @@ if (isset($_POST['login'])) {
           <div class="d-flex align-items-center mb-3">
             <div class="brand me-3"><i class="fas fa-clinic-medical fa-lg"></i></div>
             <div>
-              <h4 class="mb-0">MedCare Pharmacy</h4>
+              <h4 class="mb-0">Pharmacy Inventory</h4>
               <small class="text-muted">Sign in to your account</small>
             </div>
           </div>
@@ -86,7 +86,7 @@ if (isset($_POST['login'])) {
           <!-- Create account link removed -->
         </div>
       </div>
-      <p class="text-center text-muted mt-3 small">© 2025 MedCare Pharmacy</p>
+      <p class="text-center text-muted mt-3 small">© 2025 Pharmacy Inventory</p>
     </div>
   </div>
 
