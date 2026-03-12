@@ -347,6 +347,65 @@ $total_users = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as count 
     .profile-drawer{position:fixed;top:0;right:-360px;width:360px;height:100%;background:#fff;z-index:1060;box-shadow:-4px 0 18px rgba(0,0,0,.12);transition:right .25s ease}
     .profile-drawer.open{right:0}
     .profile-drawer .avatar{width:64px;height:64px;border-radius:50%;background:#e9f5ff;display:flex;align-items:center;justify-content:center;font-size:28px;color:#0d6efd}
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input { 
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      -webkit-transition: .4s;
+      transition: .4s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      -webkit-transition: .4s;
+      transition: .4s;
+    }
+
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+
+    input:focus + .slider {
+      box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked + .slider:before {
+      -webkit-transform: translateX(26px);
+      -ms-transform: translateX(26px);
+      transform: translateX(26px);
+    }
+
+    .slider.round {
+      border-radius: 34px;
+    }
+
+    .slider.round:before {
+      border-radius: 50%;
+    }
   </style>
 
   <!-- Profile Drawer -->
