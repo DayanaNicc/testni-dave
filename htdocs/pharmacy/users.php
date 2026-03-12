@@ -302,7 +302,7 @@ $total_users = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as count 
                 </td>
                 <td><?= $row['date_created'] ?></td>
                 <td>
-                  <div class="btn-group" role="group">
+                  <div class="btn-group" role="group" style="margin-right: 10px;">
                     <a href="#" 
                        class="btn btn-sm btn-primary btn-edit" title="Edit"
                        data-id="<?= $row['user_id'] ?>"
@@ -317,6 +317,10 @@ $total_users = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as count 
                       <i class="fas fa-trash"></i>
                     </a>
                   </div>
+                  <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider round"></span>
+                  </label>
                 </td>
               </tr>
               <?php endwhile; ?>
