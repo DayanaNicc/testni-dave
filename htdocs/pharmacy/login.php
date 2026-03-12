@@ -3,47 +3,34 @@ include('includes/database.php');
 session_start();
 
 $error = '';
-
-// display message from redirect if account was disabled during a session
-if (isset($_GET['disabled'])) {
-  $error = 'This account has been disabled.';
-}
-
 if (isset($_POST['login'])) {
   $u = mysqli_real_escape_string($conn, trim($_POST['username']));
   $p = isset($_POST['password']) ? $_POST['password'] : '';
   if ($u === '' || $p === '') {
     $error = 'Please enter your username and password.';
   } else {
-    // fetch `is_active` flag along with credentials
-    $sql = "SELECT user_id, username, full_name, role, password, is_active
-            FROM users WHERE username='$u' LIMIT 1";
+    $sql = "SELECT user_id, username, full_name, role, password FROM Users WHERE username='$u' LIMIT 1";
     $res = mysqli_query($conn, $sql);
     if ($res && mysqli_num_rows($res) > 0) {
       $row = mysqli_fetch_assoc($res);
-
-      // if account has been deactivated, do not allow login
-      if (isset($row['is_active']) && $row['is_active'] == 0) {
-        $error = 'This account is disabled. Please contact administrator.';
-      } else {
-        // Passwords are stored as SHA-256 hashes in the DB (use SHA2())
-        $hash = hash('sha256', $p);
-        if (hash_equals($row['password'], $hash)) {
-          // Set session and redirect based on role
-          $_SESSION['user_id'] = $row['user_id'];
-          $_SESSION['username'] = $row['username'];
-          $_SESSION['full_name'] = $row['full_name'];
-          $_SESSION['role'] = $row['role'];
-          // Redirect based on role
-          if ($row['role'] === 'Stocker') {
-            header('Location: medicines.php');
-          } else {
-            header('Location: index.php');
-          }
-          exit;
+      // Passwords are stored as SHA-256 hashes in the DB (use SHA2())
+      $hash = hash('sha256', $p);
+      $password = $row['password'];
+      if (hash_equals($password, $hash)) {
+        // Set session and redirect based on role
+        $_SESSION['user_id'] = $row['user_id'];
+        $_SESSION['username'] = $row['username'];
+        $_SESSION['full_name'] = $row['full_name'];
+        $_SESSION['role'] = $row['role'];
+        // Redirect based on role
+        if ($row['role'] === 'Stocker') {
+          header('Location: medicines.php');
         } else {
-          $error = 'Invalid credentials. Please try again.';
+          header('Location: index.php');
         }
+        exit;
+      } else {
+        $error = 'Invalid credentials. Please try again.';
       }
     } else {
       $error = 'Username not found. Please check and try again.';
@@ -56,7 +43,7 @@ if (isset($_POST['login'])) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login - Pharmacy Inventory </title>
+  <title>Login - MedCare Pharmacy</title>
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="assets/css/fontawesome.min.css">
   <style>
@@ -74,7 +61,7 @@ if (isset($_POST['login'])) {
           <div class="d-flex align-items-center mb-3">
             <div class="brand me-3"><i class="fas fa-clinic-medical fa-lg"></i></div>
             <div>
-              <h4 class="mb-0">Pharmacy Inventory</h4>
+              <h4 class="mb-0">MedCare Pharmacy</h4>
               <small class="text-muted">Sign in to your account</small>
             </div>
           </div>
@@ -100,7 +87,7 @@ if (isset($_POST['login'])) {
           <!-- Create account link removed -->
         </div>
       </div>
-      <p class="text-center text-muted mt-3 small">© 2025 Pharmacy Inventory</p>
+      <p class="text-center text-muted mt-3 small">© 2025 MedCare Pharmacy</p>
     </div>
   </div>
 

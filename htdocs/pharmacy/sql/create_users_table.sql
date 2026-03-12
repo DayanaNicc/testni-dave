@@ -5,4 +5,3 @@ CREATE TABLE IF NOT EXISTS users (
                     role VARCHAR(50) DEFAULT 'User',
                         date_created DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-)
